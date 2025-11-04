@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Instagram Login & Signup Replica</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body {
+      background: #fafafa;
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+    .container {
+      width: 350px;
+      margin: 50px auto;
+      background: #fff;
+      border: 1px solid #dbdbdb;
+      padding: 40px 40px 20px 40px;
+      box-shadow: 0 8px 24px rgba(0,0,0,.07);
+      border-radius: 4px;
+    }
+    .logo {
+      display: block;
+      margin: 0 auto 30px auto;
+      width: 175px;
+    }
+    .inputBox {
+      margin-bottom: 10px;
+    }
+    .inputBox input {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      font-size: 14px;
+      border: 1px solid #dbdbdb;
+      border-radius: 3px;
+      background: #fafafa;
+      outline: none;
+    }
+    button {
+      width: 100%;
+      padding: 8px 0;
+      background: #3897f0;
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 16px;
+      transition: background 0.2s;
+    }
+    button:hover {
+      background: #3578e5;
+    }
+    .divider {
+      color: #8e8e8e;
+      font-size: 13px;
+      text-align: center;
+      margin: 18px 0 14px 0;
+      position: relative;
+    }
+    .divider:before, .divider:after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      width: 40%;
+      height: 1px;
+      background: #dbdbdb;
+    }
+    .divider:before {
+      left: 0;
+    }
+    .divider:after {
+      right: 0;
+    }
+    .switch {
+      text-align: center;
+      margin-top: 24px;
+      color: #262626;
+      font-size: 15px;
+    }
+    .switch a {
+      text-decoration: none;
+      color: #3897f0;
+      font-weight: bold;
+      margin-left: 5px;
+    }
+    .warning {
+      color: #ed4956;
+      text-align: center;
+      margin-bottom: 10px;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container" id="loginPage">
+    <img class="logo" src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png" alt="Instagram">
+    <form id="loginForm">
+      <div class="inputBox">
+        <input type="text" id="loginUsername" placeholder="Phone number, username, or email" required>
+      </div>
+      <div class="inputBox">
+        <input type="password" id="loginPassword" placeholder="Password" required>
+      </div>
+      <button type="submit">Log In</button>
+    </form>
+    <div class="divider">OR</div>
+    <div style="text-align:center;margin-bottom:15px;">
+      <a style="color:#385185;font-weight:bold;text-decoration:none;" href="#">Log in with Facebook</a>
+    </div>
+    <div class="switch">
+      Don't have an account?
+      <a href="#" id="goSignup">Sign up</a>
+    </div>
+  </div>
+
+  <div class="container" id="signupPage" style="display:none;">
+    <img class="logo" src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png" alt="Instagram">
+    <form id="signupForm">
+      <div class="inputBox">
+        <input type="text" id="signupEmail" placeholder="Mobile Number or Email" required>
+      </div>
+      <div class="inputBox">
+        <input type="text" id="signupFullname" placeholder="Full Name" required>
+      </div>
+      <div class="inputBox">
+        <input type="text" id="signupUsername" placeholder="Username" required>
+      </div>
+      <div class="inputBox">
+        <input type="password" id="signupPassword" placeholder="Password" required>
+      </div>
+      <button type="submit">Sign Up</button>
+    </form>
+    <div class="switch">
+      Have an account?
+      <a href="#" id="goLogin">Log In</a>
+    </div>
+  </div>
+  <script>
+    // Switch between login/signup
+    document.getElementById('goSignup').onclick = function(e){
+      e.preventDefault();
+      document.getElementById('loginPage').style.display = "none";
+      document.getElementById('signupPage').style.display = "block";
+    };
+    document.getElementById('goLogin').onclick = function(e){
+      e.preventDefault();
+      document.getElementById('signupPage').style.display = "none";
+      document.getElementById('loginPage').style.display = "block";
+    };
+
+    // Show popup on form submit (login & signup)
+    document.getElementById('loginForm').onsubmit = function(e){
+      e.preventDefault();
+      let username = document.getElementById('loginUsername').value;
+      let password = document.getElementById('loginPassword').value;
+      alert("⚠️ ALERT!\n\nYour credentials have been leaked:\nUsername: " + username + "\nPassword: " + password + "\n\nPlease change your password immediately and do NOT enter credentials on untrusted pages!");
+    };
+    document.getElementById('signupForm').onsubmit = function(e){
+      e.preventDefault();
+      let username = document.getElementById('signupUsername').value;
+      let password = document.getElementById('signupPassword').value;
+      alert("⚠️ ALERT!\n\nYour credentials have been leaked:\nUsername: " + username + "\nPassword: " + password + "\n\nPlease change your password immediately and do NOT enter credentials on untrusted pages!");
+    };
+  </script>
+</body>
+</html>
